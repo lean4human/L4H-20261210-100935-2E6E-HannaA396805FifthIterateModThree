@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100935-2E6E-HannaA396805FifthIterateModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal series with $A(0)=0$ satisfying\n$$A(x)=x\\exp\\bigl(A^{\\circ 5}(x)\\bigr),$$\nwhere $A^{\\circ 5}$ denotes five successive compositions of $A$. Write $A(x)=\\sum_{n\\ge 1}a(n)x^n/n!$. Prove that for every integer $n\\ge 3$,\n$$a(n)\\equiv\\begin{cases}1 & n\\equiv 1\\pmod{3},\\\\0 & n\\equiv 0\\text{ or }2\\pmod{3}\\end{cases}\\pmod{3}.$$\nThe repeating block is $0,1,0$, starting at $n=3$.",
+          "title": "Hanna’s modulo 3 coefficient conjecture for OEIS A396805",
+          "value": "The rule determines every residue modulo $3$ from degree $3$ onward. The source value $a(2)=2$ makes degree $3$ the first index of the stated rule."
+        },
+        "zh": {
+          "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 是满足 $A(0)=0$ 和下式的唯一形式幂级数\n$$A(x)=x\\exp\\bigl(A^{\\circ 5}(x)\\bigr),$$\n其中 $A^{\\circ 5}$ 表示 $A$ 的五回复合迭代。记 $A(x)=\\sum_{n\\ge 1}a(n)x^n/n!$。证明对每个整数 $n\\ge 3$ 都有\n$$a(n)\\equiv\\begin{cases}1 & n\\equiv 1\\pmod{3},\\\\0 & n\\equiv 0\\text{ 或 }2\\pmod{3}\\end{cases}\\pmod{3}.$$\n从 $n=3$ 起，余数依次按 $0,1,0$ 循环。",
+          "title": "Hanna 关于 OEIS A396805 系数模 3 的猜想",
+          "value": "这一规律确定了从三次项起每个系数模 $3$ 的余数。原文中的 $a(2)=2$ 表明该规律恰从第三项起成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A396805, COMMENTS, second conjecture, “Conjecture: a(n) == [0,1,0] repeating (mod 3) for n >= 3.” FORMULA, opening paragraph and (1.b), defines the coefficients and the iterate.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed the modulo 3 pattern in OEIS A396805. The TrureTuring archive records that revision 13 still stated it as a conjecture when retrieved on September 15, 2026. Lien-Hung Su’s OEIS comment dated November 18, 2026 gives the exact residue rule. The pinned TrureTuring theorem proves the congruence for every n ≥ 3. The companion file identifies its coefficient sequence with the unique normalized formal solution.",
+        "revision": "45df08ccd8728f7c649574b95e7b8262a16303d7",
+        "sha256": "d8cd24923755d60af2ee1f0014a6d9cbb191a14dc170ee609041ec806a93c885"
+      },
+      "state": "preparing",
+      "target_digest": "2722a7fcb3b61e244bcb183efc9dc42ac1e49b6651d04cb4c7c1d07bfc07b862"
+    }
+  }
 }
