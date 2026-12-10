@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal series with $A(0)=0$ satisfying",
+      "id": "normalized_series",
+      "lean_fragment": "∃ (A : PowerSeries ℚ) (a : ℕ → ℕ),\n    PowerSeries.constantCoeff A = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=x\\exp\\bigl(A^{\\circ 5}(x)\\bigr),$$",
+      "id": "fixed_point_equation",
+      "lean_fragment": "A = PowerSeries.X * (PowerSeries.exp ℚ).subst (a396805FifthIterate A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $A^{\\circ 5}$ denotes five successive compositions of $A$.",
+      "id": "fifth_composition",
+      "lean_fragment": "noncomputable def a396805FifthIterate (A : PowerSeries ℚ) : PowerSeries ℚ :=\n  A.subst (A.subst (A.subst (A.subst (A.subst PowerSeries.X))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponential and composition are formal. The ordinary coefficient extractor is $[x^n]$, and $a(n)=n!\\,[x^n]A(x)$ is a nonnegative integer. The sequence starts at $n=1$. Lean includes $a(0)=0$ through the coefficient identity.",
+      "id": "factorial_scaled_coefficients",
+      "lean_fragment": "(∀ n : ℕ, (a n : ℚ) = (n.factorial : ℚ) * PowerSeries.coeff n A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 3$,\n$$a(n)\\equiv\\begin{cases}1 & n\\equiv 1\\pmod{3},\\\\0 & n\\equiv 0\\text{ or }2\\pmod{3}\\end{cases}\\pmod{3}.$$\nThe repeating block is $0,1,0$, starting at $n=3$.",
+      "id": "modulo_three",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n → Nat.ModEq 3 (a n) (if n % 3 = 1 then 1 else 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45df08ccd8728f7c649574b95e7b8262a16303d7",
+  "reading": {
+    "en": {
+      "contribution": "The target exhibits a normalized rational formal series and its full sequence of factorial-scaled natural coefficients, then states the residue rule for every index in the conjecture. The pinned fixed-point uniqueness theorem identifies the series with the one in the source.",
+      "credit": "Paul D. Hanna proposed the conjecture in OEIS A396805 in 2026. Lien-Hung Su stated the same residue rule in a later OEIS comment dated November 18, 2026. The pinned TrureTuring result proves the congruence for the sequence attached to the normalized fixed point.",
+      "motivation": "The OEIS entry gives an initial list of coefficients of the self-referential exponential generating function. Hanna asks whether the same three-residue block determines all coefficients from degree three onward.",
+      "statement": "Let $A(x)\\in\\mathbb{Q}[[x]]$ be the unique formal series with $A(0)=0$ satisfying\n$$A(x)=x\\exp\\bigl(A^{\\circ 5}(x)\\bigr),$$\nwhere $A^{\\circ 5}$ denotes five successive compositions of $A$. Write $A(x)=\\sum_{n\\ge 1}a(n)x^n/n!$. Prove that for every integer $n\\ge 3$,\n$$a(n)\\equiv\\begin{cases}1 & n\\equiv 1\\pmod{3},\\\\0 & n\\equiv 0\\text{ or }2\\pmod{3}\\end{cases}\\pmod{3}.$$\nThe repeating block is $0,1,0$, starting at $n=3$.",
+      "title": "Hanna’s modulo 3 coefficient conjecture for OEIS A396805"
+    },
+    "zh": {
+      "contribution": "Lean 目标要求给出满足方程的零常数项有理形式幂级数及其全部阶乘归一的自然数系数，再断言猜想范围内每个下标的余数。固定上游的唯一性定理将该幂级数与题源中的数列对应。",
+      "credit": "Paul D. Hanna 于 2026 年在 OEIS A396805 提出猜想。Lien-Hung Su 在 2026 年 11 月 18 日的后续评论中写出同一余数规则。TrureTuring 的固定声明证明归一化不动点所对应数列的这个同余。",
+      "motivation": "OEIS 条目列出这个自指指数生成函数的若干初始系数。Hanna 问从三次项起的所有系数是否都满足同一个模 3 余数循环。",
+      "statement": "设 $A(x)\\in\\mathbb{Q}[[x]]$ 是满足 $A(0)=0$ 和下式的唯一形式幂级数\n$$A(x)=x\\exp\\bigl(A^{\\circ 5}(x)\\bigr),$$\n其中 $A^{\\circ 5}$ 表示 $A$ 的五回复合迭代。记 $A(x)=\\sum_{n\\ge 1}a(n)x^n/n!$。证明对每个整数 $n\\ge 3$ 都有\n$$a(n)\\equiv\\begin{cases}1 & n\\equiv 1\\pmod{3},\\\\0 & n\\equiv 0\\text{ 或 }2\\pmod{3}\\end{cases}\\pmod{3}.$$\n从 $n=3$ 起，余数依次按 $0,1,0$ 循环。",
+      "title": "Hanna 关于 OEIS A396805 系数模 3 的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100935-2E6E-HannaA396805FifthIterateModThree",
+  "review_scope": {
+    "boundary_cases": "The OEIS sequence starts at n = 1. The target’s coefficient identity gives a(0) = 0 and quantifies over all natural indices. The congruence starts at n = 3 and a(2) = 2 lies outside its valid range.",
+    "correspondence": {
+      "conclusion": "The natural number a(n) is congruent modulo three to 1 when n has remainder 1 modulo three and to 0 in the other two remainder classes.",
+      "correspondence": "The existential witnesses in Target.lean are pinned down by the normalized fixed-point uniqueness theorem and the factorial-scaled coefficient identity. The residue predicate then covers the same coefficient sequence and the same natural indices as the OEIS assertion.",
+      "definitions": "A belongs to the rational formal power series ring. Its fifth compositional iterate starts with X at iteration zero. Multiplication by X comes outside the composed formal exponential. The sequence coefficient is n factorial times the degree-n ordinary coefficient of A.",
+      "hypotheses": "The power series has zero constant coefficient and satisfies the fixed-point equation. The witnesses include a natural-valued sequence whose rational casts satisfy the coefficient identity at every natural index. The residue hypothesis for an index is 3 ≤ n.",
+      "reviewer": "site-review-_Ixr94I0ka9anW0wmukFnRgJryhAEKMjLnQQZEqFDg8",
+      "scope": "The target registers Hanna’s second conjecture and its positive proof direction. Parity and the original modulo-five claim are independent conjectures on the same OEIS page.",
+      "source_statement": "OEIS A396805 COMMENTS line 202 asks for residues 0, 1, 0 modulo three from index three. The FORMULA opening and (1.b) on lines 249–253 specify the generating function and the iterate convention."
+    },
+    "dependencies": "The frozen target imports Mathlib. The fixed upstream A_equation, fixed_unique and eCoeff_encode identify the normalized sequence. IterateExponentialFiveModThree.result supplies the residue conclusion.",
+    "domains": "A is a rational formal power series, a is a map from naturals to naturals, and the congruence is Nat.ModEq 3. The source phrase “integer n ≥ 3” selects exactly the natural indices that meet the Lean guard.",
+    "nonvacuity": "A_equation at iterate count five supplies a normalized fixed point, with the natural sequence given by aK 5. The first tested index is n = 3, where the original example gives a(3) = 33.",
+    "preparer": "site-publication-45df08ccd8728f7c649574b95e7b8262a16303d7",
+    "reviewer": "site-review-_Ixr94I0ka9anW0wmukFnRgJryhAEKMjLnQQZEqFDg8",
+    "source_sha256": "d8cd24923755d60af2ee1f0014a6d9cbb191a14dc170ee609041ec806a93c885",
+    "target_digest": "2722a7fcb3b61e244bcb183efc9dc42ac1e49b6651d04cb4c7c1d07bfc07b862"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A396805, COMMENTS, second conjecture, “Conjecture: a(n) == [0,1,0] repeating (mod 3) for n >= 3.” FORMULA, opening paragraph and (1.b), defines the coefficients and the iterate.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed the modulo 3 pattern in OEIS A396805. The TrureTuring archive records that revision 13 still stated it as a conjecture when retrieved on September 15, 2026. Lien-Hung Su’s OEIS comment dated November 18, 2026 gives the exact residue rule. The pinned TrureTuring theorem proves the congruence for every n ≥ 3. The companion file identifies its coefficient sequence with the unique normalized formal solution.",
+    "revision": "45df08ccd8728f7c649574b95e7b8262a16303d7",
+    "sha256": "d8cd24923755d60af2ee1f0014a6d9cbb191a14dc170ee609041ec806a93c885"
+  },
+  "source_digest": "d8cd24923755d60af2ee1f0014a6d9cbb191a14dc170ee609041ec806a93c885",
+  "sources": {
+    "README.md": {
+      "sha256": "d8cd24923755d60af2ee1f0014a6d9cbb191a14dc170ee609041ec806a93c885"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Five compositions of A, starting with the identity series X. -/\nnoncomputable def a396805FifthIterate (A : PowerSeries ℚ) : PowerSeries ℚ :=\n  A.subst (A.subst (A.subst (A.subst (A.subst PowerSeries.X))))\n\n/-- The factorial-scaled coefficients have residues 0, 1, 0 starting at index 3. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (A : PowerSeries ℚ) (a : ℕ → ℕ),\n    PowerSeries.constantCoeff A = 0 ∧\n    A = PowerSeries.X * (PowerSeries.exp ℚ).subst (a396805FifthIterate A) ∧\n    (∀ n : ℕ, (a n : ℚ) = (n.factorial : ℚ) * PowerSeries.coeff n A) ∧\n    ∀ n : ℕ, 3 ≤ n → Nat.ModEq 3 (a n) (if n % 3 = 1 then 1 else 0)\n",
+    "state": "preparing",
+    "target_digest": "2722a7fcb3b61e244bcb183efc9dc42ac1e49b6651d04cb4c7c1d07bfc07b862"
+  },
+  "target_id": "proposition"
+}

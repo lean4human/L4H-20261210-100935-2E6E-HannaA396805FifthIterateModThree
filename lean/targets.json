@@ -24,6 +24,30 @@
           "value": "这一规律确定了从三次项起每个系数模 $3$ 的余数。原文中的 $a(2)=2$ 表明该规律恰从第三项起成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The OEIS sequence starts at n = 1. The target’s coefficient identity gives a(0) = 0 and quantifies over all natural indices. The congruence starts at n = 3 and a(2) = 2 lies outside its valid range.",
+        "correspondence": {
+          "conclusion": "The natural number a(n) is congruent modulo three to 1 when n has remainder 1 modulo three and to 0 in the other two remainder classes.",
+          "correspondence": "The existential witnesses in Target.lean are pinned down by the normalized fixed-point uniqueness theorem and the factorial-scaled coefficient identity. The residue predicate then covers the same coefficient sequence and the same natural indices as the OEIS assertion.",
+          "definitions": "A belongs to the rational formal power series ring. Its fifth compositional iterate starts with X at iteration zero. Multiplication by X comes outside the composed formal exponential. The sequence coefficient is n factorial times the degree-n ordinary coefficient of A.",
+          "hypotheses": "The power series has zero constant coefficient and satisfies the fixed-point equation. The witnesses include a natural-valued sequence whose rational casts satisfy the coefficient identity at every natural index. The residue hypothesis for an index is 3 ≤ n.",
+          "reviewer": "site-review-_Ixr94I0ka9anW0wmukFnRgJryhAEKMjLnQQZEqFDg8",
+          "scope": "The target registers Hanna’s second conjecture and its positive proof direction. Parity and the original modulo-five claim are independent conjectures on the same OEIS page.",
+          "source_statement": "OEIS A396805 COMMENTS line 202 asks for residues 0, 1, 0 modulo three from index three. The FORMULA opening and (1.b) on lines 249–253 specify the generating function and the iterate convention."
+        },
+        "dependencies": "The frozen target imports Mathlib. The fixed upstream A_equation, fixed_unique and eCoeff_encode identify the normalized sequence. IterateExponentialFiveModThree.result supplies the residue conclusion.",
+        "domains": "A is a rational formal power series, a is a map from naturals to naturals, and the congruence is Nat.ModEq 3. The source phrase “integer n ≥ 3” selects exactly the natural indices that meet the Lean guard.",
+        "evidence": {
+          "audit_sha256": "5dae7b32e5f9bb7e6a002b5650a83dd410043205fd1c08c59ca19c9221e02d42",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b00bef118ad4b0e3b15b1dc7ee9642be90a0f094976364960138b19782dc3357"
+        },
+        "nonvacuity": "A_equation at iterate count five supplies a normalized fixed point, with the natural sequence given by aK 5. The first tested index is n = 3, where the original example gives a(3) = 33.",
+        "preparer": "site-publication-45df08ccd8728f7c649574b95e7b8262a16303d7",
+        "reviewer": "site-review-_Ixr94I0ka9anW0wmukFnRgJryhAEKMjLnQQZEqFDg8",
+        "source_sha256": "d8cd24923755d60af2ee1f0014a6d9cbb191a14dc170ee609041ec806a93c885",
+        "target_digest": "2722a7fcb3b61e244bcb183efc9dc42ac1e49b6651d04cb4c7c1d07bfc07b862"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "45df08ccd8728f7c649574b95e7b8262a16303d7",
         "sha256": "d8cd24923755d60af2ee1f0014a6d9cbb191a14dc170ee609041ec806a93c885"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2722a7fcb3b61e244bcb183efc9dc42ac1e49b6651d04cb4c7c1d07bfc07b862"
     }
   }

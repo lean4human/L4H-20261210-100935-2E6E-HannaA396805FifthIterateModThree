@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero supplies the normalization and does not enter the congruence, whose first index is three.",
+      "clause": "normalized_series",
+      "conclusion": "The normalized witnesses are those on which the final universally quantified congruence is imposed.",
+      "definitions": "The series A(x) in the README is represented by PowerSeries ℚ and A(0) is its constant coefficient.",
+      "dependencies": "A_equation identifies a witness, and fixed_unique identifies it with any normalized series solving the same equation.",
+      "hypotheses": "The normalization is the conjunct PowerSeries.constantCoeff A = 0, conjoined with the defining equation.",
+      "nonvacuity": "The fixed companion at k = 5 provides AK 5 with zero constant coefficient by A_equation.",
+      "quantifiers": "Lean existentially quantifies over the entire rational power series A and the entire natural-valued function a.",
+      "scope_and_credit": "The normalized rational series is the interpretation of Hanna’s OEIS FORMULA and EXAMPLE, as recorded in the TrureTuring dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor X yields zero constant term, and the substituted exponential has constant term one, giving the linear term X.",
+      "clause": "fixed_point_equation",
+      "conclusion": "The equality as formal power series is exactly A(x) = x exp(A^{∘5}(x)) and fixes the coefficient sequence being tested.",
+      "definitions": "PowerSeries.X multiplies the formal exponential after substitution of the fifth compositional iterate of A.",
+      "dependencies": "Mathlib supplies X, the rational formal exponential and substitution. The local abbreviation supplies its inner series.",
+      "hypotheses": "The zero constant coefficient of A ensures the five-fold iterate also has zero constant coefficient, so formal substitution is defined.",
+      "nonvacuity": "The pinned theorem IterateExponentialParity.A_equation specialized to five gives the fixed-point identity.",
+      "quantifiers": "The equation is imposed on the single whole-series witness A before the index of the congruence is introduced.",
+      "scope_and_credit": "This is equation (1.b) on source HTML line 253, with the same equation repeated in EXAMPLE at line 317.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity X is the zeroth iterate. Each nested substitution adds one composition with A, so the five substitutions give the requested iterate.",
+      "clause": "fifth_composition",
+      "conclusion": "The defined iterate is the inner argument of the exponential in the frozen fixed-point equation.",
+      "definitions": "Starting at PowerSeries.X as identity, five nested substitutions of A produce the fifth compositional iterate.",
+      "dependencies": "The target uses Mathlib formal substitution, and the fixed companion formulates its equation with iterateComp at five.",
+      "hypotheses": "For the A used in the target, the constant coefficient is zero, and composition preserves that normalization.",
+      "nonvacuity": "The normalized series AK 5 is a valid input for each formal substitution in the five-fold iterate.",
+      "quantifiers": "The local definition takes a rational power series A as input and fixes the number of compositions to five.",
+      "scope_and_credit": "The OEIS FORMULA opening at HTML line 249 defines the superscript as compositional iteration and (1.b) uses five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0, the factorial is one and the constant coefficient is zero, so the natural coefficient is zero. The OEIS list begins at one.",
+      "clause": "factorial_scaled_coefficients",
+      "conclusion": "The equality makes a(n) the original sequence coefficient, uniquely determined for every n by A.",
+      "definitions": "PowerSeries.coeff n extracts the ordinary coefficient. Multiplication by n.factorial gives the exponential generating function coefficient in ℚ.",
+      "dependencies": "The bridge uses the definition of the fixed series AK and the eCoeff_encode equality with the orientation required by the target.",
+      "hypotheses": "The witness a has codomain ℕ, so its rational cast is nonnegative and integral and matches the factorial-scaled coefficient.",
+      "nonvacuity": "The companion defines AK 5 by encoding the rational casts of the natural sequence aK 5 and uses eCoeff_encode to recover those coefficients.",
+      "quantifiers": "The coefficient equality holds for every natural degree n, including zero and the indices in the source list.",
+      "scope_and_credit": "The factorial convention is OEIS FORMULA line 249, with the coefficient extraction also written in the general-iterate formula on line 297.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The example gives a(2) = 2, which differs from residue 0 for class 2. Its values a(3) = 33, a(4) = 1264 and a(5) = 80505 give residues 0, 1 and 0.",
+      "clause": "modulo_three",
+      "conclusion": "In degrees 3, 4 and 5 the residues are 0, 1 and 0, and the identical three cases apply to all later blocks.",
+      "definitions": "Nat.ModEq 3 compares remainders modulo three. The conditional selects 1 for remainder 1 and 0 for remainders 0 and 2.",
+      "dependencies": "The pinned theorem IterateExponentialFiveModThree.result has the same Nat.ModEq expression and the same lower bound for aK 5.",
+      "hypotheses": "The sequence is the factorial-scaled sequence of the normalized fixed point. The residue guard is 3 ≤ n with no additional restriction.",
+      "nonvacuity": "The inequality holds already at n = 3. The canonical witnesses supplied by the fixed companion satisfy the preceding conjuncts.",
+      "quantifiers": "For every n : ℕ with 3 ≤ n, the residue rule holds. All integer indices at least three are exactly this natural-index range.",
+      "scope_and_credit": "Hanna’s second conjecture is OEIS COMMENTS line 202. Su later states the residue rule at line 206, and the fixed TrureTuring declaration proves it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b00bef118ad4b0e3b15b1dc7ee9642be90a0f094976364960138b19782dc3357",
+  "repository": "lean4human/L4H-20261210-100935-2E6E-HannaA396805FifthIterateModThree",
+  "reviewer_operation": "site-review-_Ixr94I0ka9anW0wmukFnRgJryhAEKMjLnQQZEqFDg8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the frozen manuscript’s normalized series, fixed-point equation, fifth compositional iterate, factorial-scaled natural coefficients and all three residue cases. The normalized existence and uniqueness established by the pinned companion identify the existential Lean witnesses with the series in OEIS A396805. The residue quantifier starts at three, exactly as in the second OEIS conjecture. The first and third OEIS conjectures are recorded separately.",
+  "source_digest": "d8cd24923755d60af2ee1f0014a6d9cbb191a14dc170ee609041ec806a93c885",
+  "target_id": "proposition"
+}
