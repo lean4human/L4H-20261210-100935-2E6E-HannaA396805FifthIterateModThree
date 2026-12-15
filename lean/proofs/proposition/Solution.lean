@@ -13,7 +13,8 @@ theorem wishpool_solution : wishpool_target_prop := by
         (QuarticEGFFixedPoint.iterateComp series 5)
     exact hA.2
   · intro n
-    change (coeffs n : ℚ) = IntegralEGFComposition.eCoeff
-      (QuarticEGFFixedPoint.encode (fun k => (coeffs k : ℚ))) n
-    exact (QuarticEGFFixedPoint.eCoeff_encode _ _).symm
+    symm
+    change IntegralEGFComposition.eCoeff
+      (QuarticEGFFixedPoint.encode (fun k => (coeffs k : ℚ))) n = (coeffs n : ℚ)
+    simp only [QuarticEGFFixedPoint.eCoeff_encode]
   · exact IterateExponentialFiveModThree.result
